@@ -31,14 +31,14 @@ cargo run --release --bin deep_discount_maker_bot
 - `src/relayer.rs` — Gnosis Safe gasless relayer
 - `src/strategies/` — Strategy implementations
 - `config/v2.toml` — All configuration with extensive comments
-- `learnings/` — Hard-won lessons from live trading. **Read these before making changes.**
-- `docs/` — Research reports and validation results
+- `memory/` — Strategy design notes and wallet analysis findings.
+- `analysis/` — Baseline studies, live snapshots, and validation scripts (see `analysis/baselines/`).
 
 ## Before Submitting a PR
 
 - [ ] `cargo build --release` passes
 - [ ] `cargo clippy` has no warnings
-- [ ] You've read the relevant `learnings/` files
+- [ ] You've read the relevant `memory/` and `analysis/` notes
 - [ ] You haven't introduced any secrets or hardcoded wallet addresses
 - [ ] You've tested in paper mode
 
@@ -50,13 +50,13 @@ These rules exist because we learned them the hard way:
 2. **NEVER remove ask-anchoring** — it's the primary fillability mechanism
 3. **NEVER build taker strategies assuming combined asks < $1.00** — they're always above $1.00
 4. **NEVER use live price as `btc_open`** — use `fetch_binance_kline_open()`
-5. **Check `learnings/` before changing config** — many values were tuned through painful live experience
+5. **Check `analysis/baselines/` before changing config** — many values were tuned through painful live experience
 
 ## Areas That Could Use Help
 
 - **Latency optimization**: The biggest bottleneck. Sub-50ms to London CLOB would change everything.
 - **Fill modeling**: Paper sim is still 2-3x optimistic vs live. Better adverse selection modeling needed.
-- **New strategies**: The research data in `docs/` and `memory/` has unexplored angles.
+- **New strategies**: The research data in `analysis/` and `memory/` has unexplored angles.
 - **Testing**: No test suite currently exists. Unit tests for the pricing model would be valuable.
 
 ## Code Style

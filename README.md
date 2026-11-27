@@ -64,8 +64,8 @@ src/
 ### Installation
 
 ```bash
-git clone https://github.com/selcukguler0/polymarket-bot.git
-cd polymarket-bot
+git clone https://github.com/selcukguler0/polymarket-arb-bot.git
+cd polymarket-arb-bot
 
 # Copy and fill in your credentials
 cp .env.example .env
@@ -133,7 +133,7 @@ Honest post-mortem:
 
 ## Research & Analysis
 
-The `memory/`, `learnings/`, and `docs/` directories contain extensive research:
+The `memory/` and `analysis/` directories contain extensive research and post-mortems (including `analysis/baselines/`):
 
 - **Wallet analysis**: How top-20 wallets profit (spoiler: deep maker bids, not taker)
 - **Market structure**: Why combined asks > $1.00, post-resolution dynamics
